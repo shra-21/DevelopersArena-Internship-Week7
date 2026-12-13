@@ -1,0 +1,29 @@
+====================================================================
+STATISTICAL ANALYSIS REPORT
+Week 7: Statistical Business Analysis  |  Developers Arena Internship
+====================================================================
+Sample Size (n)             : 100 transactions
+Average Sales (95% CI)      : ₹123,650.48 ± ₹19,874.13
+Average Marketing (95% CI)  : ₹14,025.76 ± ₹1,588.44
+Correlation (Sales-Mktg)    : r = 0.8156 (Strong, p = 5.14e-25)
+OLS Regression (Mktg->Sales): R² = 0.6651, Slope = 10.20x (p = 5.14e-25)
+Multiple OLS R² (4 Factors) : R² = 0.9086 (Adj. R² = 0.9047)
+Marketing affects sales     : p = 1.01e-09 ✓ SIGNIFICANT (Welch t = 7.073)
+--------------------------------------------------------------------
+HYPOTHESIS TEST SUITE (α = 0.05)
+--------------------------------------------------------------------
+1. High vs Low Marketing Spend -> Sales (Welch t-test) | t = 7.073    | p = 1.0085e-09 | ✓ SIGNIFICANT
+2. North vs West Region Sales (Welch t-test)           | t = 2.379    | p = 2.1050e-02 | ✓ SIGNIFICANT
+3a. Churned vs Retained Sales (Welch t-test)           | t = -4.578   | p = 1.2775e-04 | ✓ SIGNIFICANT
+3b. Churned vs Retained Sales (Mann-Whitney U)         | U = 234.0    | p = 1.3285e-02 | ✓ SIGNIFICANT
+4a. All 4 Regions Sales (One-Way ANOVA)                | F = 2.164    | p = 9.7237e-02 | ✗ NOT SIGNIFICANT
+4b. All 5 Products Sales (One-Way ANOVA)               | F = 2.051    | p = 9.3428e-02 | ✗ NOT SIGNIFICANT
+5. Contract Type vs Churn (Chi-Square)                 | chi2 = 4.074 | p = 1.3039e-01 | ✗ NOT SIGNIFICANT
+--------------------------------------------------------------------
+NORMALITY DIAGNOSTICS (Shapiro-Wilk, α = 0.05)
+--------------------------------------------------------------------
+Total_Sales        | W = 0.8989 | p = 1.2591e-06 | No (Non-normal)
+Marketing_Spend    | W = 0.9469 | p = 5.1751e-04 | No (Non-normal)
+Price              | W = 0.9475 | p = 5.7082e-04 | No (Non-normal)
+Tenure             | W = 0.9594 | p = 3.6744e-03 | No (Non-normal)
+====================================================================
